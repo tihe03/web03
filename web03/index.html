@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lista Online</title>
+  <style>
+    body { background:white; color:#0033ff; font-family:Arial; padding:20px; }
+    button { background:#0033ff; color:white; border:none; padding:8px 12px; margin:4px; cursor:pointer; }
+    input { border:1px solid #0033ff; padding:6px; }
+    .card { border:1px solid #0033ff; padding:10px; margin-top:10px; }
+    .list-visual .pill { background:#0033ff; color:white; padding:6px 10px; border-radius:6px; margin:4px 0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Lista Online List em Java</h1>
+  </header>
+
+  <section class="card">
+
+    <div class="controls">
+      <input id="itemInput" type="text" placeholder="Novo item" />
+      <button id="btnAdd">Adicionar</button>
+      <button id="btnRemove">Remover último</button>
+      <button id="btnClear">Limpar</button>
+    </div>
+
+    <div class="card">
+      <label>Visualização da lista:</label>
+      <div id="listVisual" class="list-visual" aria-live="polite"></div>
+    </div>
+
+    <div id="console" class="card"></div>
+
+  </section>
+
+  <script>
+    const lista = [];
+    const listVisual = document.getElementById('listVisual');
+    const consoleEl = document.getElementById('console');
+    const input = document.getElementById('itemInput');
+
+    function renderList() {
+      listVisual.innerHTML = '';
+      if (lista.length === 0) {
+        listVisual.textContent = '(vazia)';
+        return;
+      }
+      lista.forEach((it, idx) => {
+        const pill = document.createElement('div');
+        pill.className = 'pill';
+        pill.textContent = idx + ': ' + it;
+        listVisual.appendChild(pill);
+      });
+    }
+
+    function writeConsole(text) {
+      const now = new Date().toLocaleTimeString();
+      consoleEl.textContent = now + ' — ' + text;
+    }
+
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      const val = input.value.trim();
+      if (!val) { writeConsole('Nada para adicionar.'); return; }
+      lista.push(val);
+      writeConsole('Adicionado: "' + val + '" — novo tamanho: ' + lista.length);
+      input.value = '';
+      renderList();
+    });
+
+    document.getElementById('btnRemove').addEventListener('click', () => {
+      if (lista.length === 0) { writeConsole('Lista já vazia.'); return; }
+      const removed = lista.pop();
+      writeConsole('Removido último: "' + removed + '" — novo tamanho: ' + lista.length);
+      renderList();
+    });
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      lista.length = 0;
+      writeConsole('Lista limpa.');
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
